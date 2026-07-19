@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Khushee Dwivedi — Media Performance &amp; Ad-Tech Operations</title>
+<meta name="description" content="Portfolio of Khushee Dwivedi, Performance Marketing &amp; Ad-Tech Operations professional." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy-950:#0a0f1c;
+    --navy-900:#0f1729;
+    --navy-850:#131d34;
+    --navy-800:#1a2540;
+    --navy-700:#243156;
+    --gold:#d4a94a;
+    --gold-soft:#e6c878;
+    --paper:#f3efe6;
+    --paper-dim:#c9c5ba;
+    --muted:#8c93a8;
+    --green:#5fbf8b;
+    --line: rgba(212,169,74,0.18);
+    --max-w: 1180px;
+    --radius: 4px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--navy-950);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* subtle grid texture background */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(212,169,74,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,169,74,0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+    color:var(--paper);
+  }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .container{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:0 32px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- Widget label (signature structural device) ---------- */
+  .widget-label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  .widget-label .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 3px rgba(95,191,139,0.15);
+  }
+  .widget-label .idline{
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, var(--line), transparent);
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(10,15,28,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:0.02em;
+  }
+  .brand span{ color:var(--gold); }
+
+  .nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+  }
+  .nav-links a{
+    font-size:13px;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    text-transform:uppercase;
+    transition:color .2s ease;
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a:hover{ color:var(--gold); }
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .nav-toggle span{
+    width:22px; height:2px; background:var(--paper);
+    transition: all .25s ease;
+  }
+  .nav-toggle.open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2){ opacity:0; }
+  .nav-toggle.open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:110px;
+    padding-bottom:60px;
+    position:relative;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:60px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--gold);
+    font-size:13px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:inline-block;
+    border:1px solid var(--line);
+    padding:6px 14px;
+    border-radius:100px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.08;
+    font-weight:700;
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .hero p.lede{
+    color:var(--paper-dim);
+    font-size:17px;
+    max-width:520px;
+    margin-bottom:32px;
+  }
+  .hero-cta{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 26px;
+    border-radius:var(--radius);
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition: all .2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:var(--navy-950);
+    font-weight:700;
+  }
+  .btn-primary:hover{ background:var(--gold-soft); transform:translateY(-2px); }
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+
+  /* ---------- Hero right column: Photo + Dashboard ---------- */
+  .hero-right{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+
+  /* Profile photo */
+  .profile-photo-wrap{
+    display:flex;
+    justify-content:center;
+  }
+  .profile-photo{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    object-fit:cover;
+    object-position:center top;
+    border:3px solid var(--gold);
+    box-shadow:
+      0 0 0 8px rgba(212,169,74,0.08),
+      0 20px 50px -15px rgba(0,0,0,0.6);
+    transition: transform .4s ease, box-shadow .4s ease;
+  }
+  .profile-photo:hover{
+    transform:scale(1.04);
+    box-shadow:
+      0 0 0 8px rgba(212,169,74,0.15),
+      0 30px 60px -15px rgba(0,0,0,0.7);
+  }
+
+  /* Dashboard panel — signature visual element */
+  .dash{
+    background:var(--navy-900);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px;
+    position:relative;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .dash-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line);
+  }
+  .dash-top .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:0.08em;
+  }
+  .dash-dots{ display:flex; gap:6px; }
+  .dash-dots span{ width:8px; height:8px; border-radius:50%; background:var(--navy-700); }
+  .dash-dots span:nth-child(1){ background:#e0796f; }
+  .dash-dots span:nth-child(2){ background:#e0c26f; }
+  .dash-dots span:nth-child(3){ background:var(--green); }
+
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .kpi{
+    background:var(--navy-850);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:16px;
+  }
+  .kpi .val{
+    font-family:'JetBrains Mono', monospace;
+    font-size:26px;
+    font-weight:700;
+    color:var(--gold-soft);
+    line-height:1;
+  }
+  .kpi .val.green{ color:var(--green); }
+  .kpi .lab{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:8px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .kpi .bar{
+    margin-top:12px;
+    height:4px;
+    background:var(--navy-700);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .kpi .bar i{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg, var(--gold), var(--gold-soft));
+    border-radius:2px;
+    width:0%;
+    transition:width 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .kpi .bar.g i{ background:linear-gradient(90deg, var(--green), #86e0b3); }
+
+  /* ---------- Sections general ---------- */
+  section{
+    padding:110px 0;
+    position:relative;
+  }
+  .section-head{
+    margin-bottom:56px;
+    max-width:640px;
+  }
+  .section-head h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.5rem);
+    font-weight:700;
+  }
+  .section-head p{
+    color:var(--paper-dim);
+    margin-top:12px;
+    font-size:16px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-grid p{
+    color:var(--paper-dim);
+    margin-bottom:18px;
+    font-size:16px;
+  }
+  .about-facts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .fact{
+    background:var(--navy-900);
+    padding:22px;
+  }
+  .fact .n{
+    font-family:'JetBrains Mono', monospace;
+    font-size:28px;
+    color:var(--gold);
+    font-weight:700;
+  }
+  .fact .d{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:6px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- Experience (timeline) ---------- */
+  .timeline{
+    border-left:1px solid var(--line);
+    padding-left:36px;
+    display:flex;
+    flex-direction:column;
+    gap:56px;
+    margin-left:6px;
+  }
+  .tl-item{ position:relative; }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-42px;
+    top:4px;
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--navy-950);
+    border:2px solid var(--gold);
+  }
+  .tl-item.current::before{ background:var(--green); border-color:var(--green); box-shadow:0 0 0 4px rgba(95,191,139,0.15); }
+  .tl-role{
+    font-size:20px;
+    font-weight:600;
+    color:var(--paper);
+  }
+  .tl-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin:8px 0 18px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--gold);
+  }
+  .tl-meta span{ color:var(--muted); }
+  .tl-item ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .tl-item ul li{
+    color:var(--paper-dim);
+    font-size:15px;
+    padding-left:20px;
+    position:relative;
+  }
+  .tl-item ul li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--gold);
+  }
+  .tl-item ul li strong{ color:var(--paper); font-weight:600; }
+
+  /* ---------- Education ---------- */
+  .edu-card{
+    background:var(--navy-900);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:32px;
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .edu-card h3{ font-size:20px; margin-bottom:6px; }
+  .edu-card .school{ color:var(--gold); font-size:14px; margin-bottom:4px; }
+  .edu-card .yrs{ font-family:'JetBrains Mono', monospace; color:var(--muted); font-size:13px; }
+  .cert-list{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:12px;
+  }
+  .cert{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--navy-900);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:16px 18px;
+    font-size:14px;
+    color:var(--paper-dim);
+  }
+  .cert .ico{
+    width:8px; height:8px;
+    background:var(--gold);
+    transform:rotate(45deg);
+    flex-shrink:0;
+  }
+
+  /* ---------- Projects ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .proj-card{
+    background:var(--navy-900);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .proj-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+  }
+  .proj-num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--gold);
+    font-size:13px;
+  }
+  .proj-card h3{ font-size:19px; }
+  .proj-card p{ color:var(--paper-dim); font-size:14.5px; flex:1; }
+  .proj-stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .proj-stack span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    background:var(--navy-850);
+    padding:5px 10px;
+    border-radius:100px;
+  }
+  .proj-result{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--green);
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+  }
+  .skill-cat{
+    background:var(--navy-900);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:26px;
+  }
+  .skill-cat h4{
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--gold);
+    margin-bottom:16px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:500;
+  }
+  .pill-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+  }
+  .pill{
+    font-size:13.5px;
+    color:var(--paper-dim);
+    border:1px solid var(--line);
+    padding:7px 14px;
+    border-radius:100px;
+    transition: all .2s ease;
+  }
+  .pill:hover{ border-color:var(--gold); color:var(--paper); background:rgba(212,169,74,0.06); }
+
+  /* ---------- Achievements ---------- */
+  .achieve-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  .achieve-card{
+    background:linear-gradient(160deg, var(--navy-900), var(--navy-850));
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:28px;
+    text-align:left;
+  }
+  .achieve-card .big{
+    font-family:'JetBrains Mono', monospace;
+    font-size:38px;
+    font-weight:700;
+    color:var(--gold-soft);
+    line-height:1;
+    margin-bottom:12px;
+  }
+  .achieve-card p{ color:var(--paper-dim); font-size:14.5px; }
+
+  /* ---------- Contact ---------- */
+  .contact-wrap{
+    background:var(--navy-900);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:56px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .contact-wrap h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:14px; }
+  .contact-wrap p{ color:var(--paper-dim); margin-bottom:28px; }
+  .contact-list{ list-style:none; display:flex; flex-direction:column; gap:16px; }
+  .contact-list a, .contact-list div{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-size:15px;
+    color:var(--paper);
+    transition:color .2s ease;
+  }
+  .contact-list a:hover{ color:var(--gold); }
+  .contact-list .icn{
+    width:38px; height:38px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    flex-shrink:0;
+  }
+  .contact-list .lab-small{ display:block; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+
+  footer{
+    text-align:center;
+    padding:36px 0 44px;
+    color:var(--muted);
+    font-size:13px;
+    font-family:'JetBrains Mono', monospace;
+    border-top:1px solid var(--line);
+  }
+  footer span{ color:var(--gold); }
+
+  .back-top{
+    position:fixed;
+    right:26px;
+    bottom:26px;
+    width:44px; height:44px;
+    border-radius:50%;
+    background:var(--gold);
+    color:var(--navy-950);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(10px);
+    transition: all .3s ease;
+    z-index:90;
+    font-size:18px;
+    box-shadow:0 10px 26px -8px rgba(212,169,74,0.5);
+  }
+  .back-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; gap:32px; }
+    .proj-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .achieve-grid{ grid-template-columns:1fr; }
+    .contact-wrap{ grid-template-columns:1fr; padding:36px 28px; }
+    .cert-list{ grid-template-columns:1fr; }
+    .profile-photo{ width:180px; height:180px; }
+  }
+
+  @media (max-width: 720px){
+    .nav-links{
+      position:fixed;
+      top:64px; left:0; right:0;
+      background:var(--navy-950);
+      border-bottom:1px solid var(--line);
+      flex-direction:column;
+      padding:24px 32px;
+      gap:20px;
+      transform:translateY(-120%);
+      transition: transform .3s ease;
+    }
+    .nav-links.open{ transform:translateY(0); }
+    .nav-toggle{ display:flex; }
+    section{ padding:76px 0; }
+    .container{ padding:0 22px; }
+    .kpi-grid{ grid-template-columns:1fr 1fr; }
+    .edu-card{ flex-direction:column; }
+    .profile-photo{ width:160px; height:160px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">KD<span>.</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow">Media Performance &amp; Ad-Tech Operations</span>
+      <h1>Turning ad spend into <em>predictable, measurable</em> growth.</h1>
+      <p class="lede">Khushee Dwivedi — a Performance Marketing professional with 4 years of experience running paid media across Google, Meta, Bing, DV360 and Performance Max, and automating the reporting that keeps it honest.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+        <a href="#experience" class="btn btn-ghost">View experience</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="profile-photo-wrap">
+        <img src="khushee.jpg" alt="Khushee Dwivedi" class="profile-photo" />
+      </div>
+
+      <div class="dash">
+        <div class="dash-top">
+          <span class="tag">campaign_performance.snapshot</span>
+          <div class="dash-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="val green" data-target="35" data-suffix="%">0%</div>
+            <div class="lab">CAC reduction</div>
+            <div class="bar g"><i data-width="72"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="val" data-target="85" data-prefix="€" data-suffix="K+">€0K+</div>
+            <div class="lab">Monthly budget managed</div>
+            <div class="bar"><i data-width="85"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="val green" data-target="65" data-suffix="%">0%</div>
+            <div class="lab">Operational efficiency gain</div>
+            <div class="bar g"><i data-width="65"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="val" data-target="18" data-suffix="+">0+</div>
+            <div class="lab">Paid media accounts</div>
+            <div class="bar"><i data-width="60"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container reveal">
+    <div class="widget-label"><span class="dot"></span> About <span class="idline"></span></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Performance Marketing and Marketing Analytics professional with four years of experience managing and optimizing digital campaigns across Google Ads, Meta Ads, Bing Ads, YouTube, Display, and Performance Max.</p>
+        <p>My work sits at the intersection of campaign operations, media planning, reporting automation, and ad-tech workflows — I like translating raw spend and platform data into decisions. I lean on SQL, Python, Power BI and Looker Studio daily to build the dashboards that make campaign performance visible to the teams around me.</p>
+        <p>Most recently, I've moved into the ad-tech side of the business itself, gaining hands-on exposure to SaaS-based media operations and campaign automation platforms supporting Google, Meta, and DV360 ecosystems — helping other marketers run their campaigns smoothly.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact"><div class="n">4+</div><div class="d">Years in performance marketing</div></div>
+        <div class="fact"><div class="n">18+</div><div class="d">Accounts managed simultaneously</div></div>
+        <div class="fact"><div class="n">€85K+</div><div class="d">Monthly budget oversight</div></div>
+        <div class="fact"><div class="n">2</div><div class="d">Languages — English &amp; Hindi</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container reveal">
+    <div class="widget-label"><span class="dot"></span> Experience <span class="idline"></span></div>
+    <div class="section-head">
+      <h2>Where I've built and run campaigns</h2>
+      <p>From hands-on media buying across DACH markets to supporting the SaaS platforms marketers rely on.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item current">
+        <div class="tl-role">Customer Success Executive-II (Ad-Tech &amp; Campaign Operations)</div>
+        <div class="tl-meta"><span>Shopalyst Technologies Pvt. Ltd.</span> · Bengaluru, India · Apr 2026 – Present</div>
+        <ul>
+          <li>Support a <strong>SaaS platform</strong> enabling media plan integration and campaign execution across Google Ads, Meta, and DV360 ecosystems.</li>
+          <li>Manage media plan uploads and input template workflows to support automated campaign activation.</li>
+          <li>Perform campaign QA, troubleshooting, and data validation to ensure delivery accuracy.</li>
+          <li>Collaborate with cross-functional teams to streamline campaign operations and platform workflows.</li>
+          <li>Support marketers with campaign onboarding and operational processes across multiple advertising platforms.</li>
+          <li>Work with ad-tech workflows and platform integrations to ensure seamless campaign execution.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-role">Media Performance Associate Manager</div>
+        <div class="tl-meta"><span>Publicis Global Delivery</span> · Gurgaon, India · Apr 2022 – Mar 2026</div>
+        <ul>
+          <li>Managed <strong>18+ paid media accounts</strong> across Google Ads, Meta Ads, Bing Ads, Search, Display, YouTube, and Performance Max.</li>
+          <li>Oversaw monthly advertising budgets exceeding <strong>€85K</strong> while maintaining pacing and spend efficiency.</li>
+          <li>Reduced Customer Acquisition Cost (CAC) by <strong>35%</strong> through audience segmentation and bid optimization.</li>
+          <li>Achieved CPA as low as <strong>€2.8</strong> by restructuring campaigns and implementing Smart Bidding strategies.</li>
+          <li>Delivered campaign insights for <strong>DACH markets</strong> by analyzing CTR, CVR, Quality Score, and engagement metrics.</li>
+          <li>Automated reporting workflows using SQL, Python, Excel, Power BI, and Looker Studio, reducing reporting effort by <strong>30%</strong>.</li>
+          <li>Improved operational efficiency by <strong>65%</strong> through workflow automation initiatives.</li>
+          <li>Built scalable dashboards and maintained data quality through structured validation frameworks.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container reveal">
+    <div class="widget-label"><span class="dot"></span> Education &amp; Certifications <span class="idline"></span></div>
+    <div class="section-head">
+      <h2>Foundations and formal training</h2>
+    </div>
+
+    <div class="edu-card">
+      <div>
+        <h3>B.Tech — Manufacturing Technology</h3>
+        <div class="school">Central Institute of Petrochemical Engineering and Technology, Lucknow</div>
+      </div>
+      <div class="yrs">2017 – 2021</div>
+    </div>
+
+    <div class="cert-list">
+      <div class="cert"><span class="ico"></span> Data Science Bootcamp — Geekster (2023): 200+ problems solved</div>
+      <div class="cert"><span class="ico"></span> Google Ads Certification</div>
+      <div class="cert"><span class="ico"></span> Google Analytics 4 (GA4) Certification</div>
+      <div class="cert"><span class="ico"></span> Display &amp; Video 360 (DV360) Certification</div>
+      <div class="cert"><span class="ico"></span> Meta Certified Media Buying Professional</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container reveal">
+    <div class="widget-label"><span class="dot"></span> Projects &amp; Initiatives <span class="idline"></span></div>
+    <div class="section-head">
+      <h2>Selected campaign &amp; automation work</h2>
+      <p>Initiatives drawn from day-to-day campaign operations — where optimization and automation moved the numbers.</p>
+    </div>
+
+    <div class="proj-grid">
+      <div class="proj-card">
+        <span class="proj-num">01</span>
+        <h3>CAC Reduction Programme</h3>
+        <p>Restructured audience segmentation and bidding strategy across 18+ accounts spanning Google, Meta, and Bing, replacing broad targeting with tighter, data-backed segments and Smart Bidding rules.</p>
+        <div class="proj-result">↓ 35% Customer Acquisition Cost · CPA as low as €2.8</div>
+        <div class="proj-stack"><span>Google Ads</span><span>Meta Ads</span><span>Smart Bidding</span></div>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-num">02</span>
+        <h3>Reporting Automation Pipeline</h3>
+        <p>Built a SQL + Python pipeline feeding Power BI and Looker Studio dashboards, replacing manual weekly exports with scheduled, validated reporting for multi-market stakeholders.</p>
+        <div class="proj-result">↓ 30% reporting effort · ↑ 65% operational efficiency</div>
+        <div class="proj-stack"><span>SQL</span><span>Python</span><span>Power BI</span><span>Looker Studio</span></div>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-num">03</span>
+        <h3>DACH Market Performance Reviews</h3>
+        <p>Analyzed CTR, CVR, Quality Score, and engagement metrics across German-speaking markets to guide budget pacing and creative decisions for cross-functional partners.</p>
+        <div class="proj-result">Improved campaign visibility across multi-market accounts</div>
+        <div class="proj-stack"><span>YouTube</span><span>Performance Max</span><span>Excel</span></div>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-num">04</span>
+        <h3>Media Plan Integration Workflow</h3>
+        <p>At Shopalyst, support the input-template and upload workflow that connects planned media data to automated campaign activation across Google, Meta, and DV360.</p>
+        <div class="proj-result">Ongoing — SaaS ad-tech operations</div>
+        <div class="proj-stack"><span>DV360</span><span>Campaign QA</span><span>SaaS Platforms</span></div>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-num">05</span>
+        <h3>Campaign QA &amp; Data Validation Framework</h3>
+        <p>Structured validation checks on ad set and campaign data to catch delivery and pacing issues before they affect spend efficiency or client-facing reporting.</p>
+        <div class="proj-result">Reduced downstream reporting errors</div>
+        <div class="proj-stack"><span>Data Validation</span><span>Excel</span><span>SQL</span></div>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-num">06</span>
+        <h3>Applied Data Science — Geekster Bootcamp</h3>
+        <p>Solved 200+ coding problems as part of a dedicated data science bootcamp, building the Python and analytical foundation now used in day-to-day reporting automation.</p>
+        <div class="proj-result">200+ problems solved · 2023</div>
+        <div class="proj-stack"><span>Python</span><span>Data Structures</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container reveal">
+    <div class="widget-label"><span class="dot"></span> Skills <span class="idline"></span></div>
+    <div class="section-head">
+      <h2>Tools of the trade</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>Advertising Platforms</h4>
+        <div class="pill-row">
+          <span class="pill">Google Ads</span>
+          <span class="pill">Meta Ads</span>
+          <span class="pill">Microsoft Ads</span>
+          <span class="pill">DV360</span>
+          <span class="pill">Google Analytics 4</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Analytics &amp; Visualization</h4>
+        <div class="pill-row">
+          <span class="pill">Looker Studio</span>
+          <span class="pill">Power BI</span>
+          <span class="pill">Microsoft Excel</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Data &amp; Automation</h4>
+        <div class="pill-row">
+          <span class="pill">SQL</span>
+          <span class="pill">Python</span>
+          <span class="pill">Reporting Automation</span>
+          <span class="pill">Data Validation</span>
+          <span class="pill">Campaign QA</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Marketing &amp; Ad-Tech</h4>
+        <div class="pill-row">
+          <span class="pill">Performance Marketing</span>
+          <span class="pill">Campaign Optimization</span>
+          <span class="pill">Budget Pacing</span>
+          <span class="pill">Audience Targeting</span>
+          <span class="pill">Attribution</span>
+          <span class="pill">A/B Testing</span>
+          <span class="pill">Marketing Analytics</span>
+          <span class="pill">Media Planning</span>
+          <span class="pill">Campaign Operations</span>
+          <span class="pill">Ad-Tech Workflows</span>
+          <span class="pill">SaaS Platforms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container reveal">
+    <div class="widget-label"><span class="dot"></span> Key Achievements <span class="idline"></span></div>
+    <div class="section-head">
+      <h2>Impact, in numbers</h2>
+    </div>
+
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <div class="big">-35%</div>
+        <p>Reduced Customer Acquisition Cost through campaign optimization initiatives.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="big">€85K+</div>
+        <p>Managed advertising budgets exceeding this amount per month across multiple markets.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="big">-45%</div>
+        <p>Automated reporting workflows, reducing manual effort by up to this margin.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="big">+65%</div>
+        <p>Improved operational efficiency through workflow enhancements.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="big">18+</div>
+        <p>Built reporting dashboards using SQL, Python, Power BI, Excel and Looker Studio.</p>
+      </div>
+      <div class="achieve-card">
+        <div class="big">4</div>
+        <p>Enhanced campaign pacing and visibility across multi-market accounts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container reveal">
+    <div class="widget-label"><span class="dot"></span> Contact <span class="idline"></span></div>
+    <div class="contact-wrap">
+      <div>
+        <h2>Let's talk performance.</h2>
+        <p>Open to Performance Marketing, Media Performance Manager, and Ad-Tech Operations roles — feel free to reach out.</p>
+        <a href="#top" class="btn btn-primary">Back to top ↑</a>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <a href="tel:8299672632">
+            <span class="icn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span><span class="lab-small">Phone</span>82996 72632</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:khushee7890@gmail.com">
+            <span class="icn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </span>
+            <span><span class="lab-small">Email</span>khushee7890@gmail.com</span>
+          </a>
+        </li>
+        <li>
+          <div>
+            <span class="icn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span><span class="lab-small">Location</span>40/1 Parade, Kanpur – 208001</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <span class="icn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-4.87 4.8L4 18.5l4.5-4.5 2.86 2.87.5-1.8zM18.5 10h-2L13 21h2l1.12-3h4.75L22 21h2l-4.5-11zm-1.62 6l1.62-4.33L20.12 16h-3.24z"/></svg>
+            </span>
+            <span><span class="lab-small">Languages</span>English, Hindi</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Khushee Dwivedi</span> — Media Performance &amp; Ad-Tech Operations · Built with intent, not templates.
+</footer>
+
+<div class="back-top" id="backTop" aria-label="Back to top">↑</div>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navToggle.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // KPI count-up + bar fill, triggered once when hero dash is visible
+  const dash = document.querySelector('.dash');
+  let kpiAnimated = false;
+  function animateKPIs() {
+    if (kpiAnimated) return;
+    kpiAnimated = true;
+    document.querySelectorAll('.kpi .val').forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      let current = 0;
+      const duration = 1200;
+      const startTime = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        current = Math.floor(progress * target);
+        el.textContent = prefix + current + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = prefix + target + suffix;
+      }
+      requestAnimationFrame(tick);
+    });
+    document.querySelectorAll('.kpi .bar i').forEach(bar => {
+      bar.style.width = bar.dataset.width + '%';
+    });
+  }
+  const dashObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateKPIs();
+        dashObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.4 });
+  if (dash) dashObserver.observe(dash);
+
+  // Back to top button
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) backTop.classList.add('show');
+    else backTop.classList.remove('show');
+  });
+  backTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Active nav link highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        navAnchors.forEach(a => a.style.color = '');
+        link.style.color = 'var(--gold)';
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => navObserver.observe(s));
+</script>
+
+</body>
+</html>
